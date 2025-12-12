@@ -1,0 +1,218 @@
+[
+  {
+    "sender": "user",
+    "message": "hello"
+  },
+  {
+    "sender": "bot",
+    "message": "Hi"
+  },
+  {
+    "sender": "user",
+    "message": "how are you"
+  },
+  {
+    "sender": "bot",
+    "message": "How are you"
+  },
+  {
+    "sender": "user",
+    "message": "nice to meet you"
+  },
+  {
+    "sender": "bot",
+    "message": "I'm a girl."
+  },
+  {
+    "sender": "user",
+    "message": "ok"
+  },
+  {
+    "sender": "bot",
+    "message": "I'm not sure what you mean."
+  },
+  {
+    "sender": "user",
+    "message": "ok"
+  },
+  {
+    "sender": "bot",
+    "message": "I'm not sure what you mean."
+  },
+  {
+    "sender": "user",
+    "message": "can u tell stories"
+  },
+  {
+    "sender": "bot",
+    "message": "I'm a girl."
+  },
+  {
+    "sender": "user",
+    "message": "did i ask about it"
+  },
+  {
+    "sender": "bot",
+    "message": "I'm not sure if you asked this question, but I'm pretty sure I've seen this exact same thing posted a few times before."
+  },
+  {
+    "sender": "user",
+    "message": "ohh nice"
+  },
+  {
+    "sender": "bot",
+    "message": "I'm not sure if it's a bug, but I've been getting the same thing."
+  },
+  {
+    "sender": "user",
+    "message": "not a problem"
+  },
+  {
+    "sender": "bot",
+    "message": "Thanks for the trade!"
+  },
+  {
+    "sender": "user",
+    "message": "what about weather"
+  },
+  {
+    "sender": "bot",
+    "message": "I'm not sure what you're asking."
+  },
+  {
+    "sender": "user",
+    "message": "weather"
+  },
+  {
+    "sender": "bot",
+    "message": "what is it raining?"
+  },
+  {
+    "sender": "user",
+    "message": "yes"
+  },
+  {
+    "sender": "bot",
+    "message": "Is this a joke?"
+  },
+  {
+    "sender": "user",
+    "message": "no"
+  },
+  {
+    "sender": "bot",
+    "message": "Is this a reference to something?"
+  },
+  {
+    "sender": "user",
+    "message": "love"
+  },
+  {
+    "sender": "bot",
+    "message": "I'm a big fan of the way you phrased this."
+  },
+  {
+    "sender": "user",
+    "message": "ok thank you"
+  },
+  {
+    "sender": "bot",
+    "message": "I don't think so. I think it's a bug."
+  },
+  {
+    "sender": "user",
+    "message": "ok thank you"
+  },
+  {
+    "sender": "bot",
+    "message": "I don't think so. I think it's a bug."
+  },
+  {
+    "sender": "user",
+    "message": "you should say fine if someone ask how are you."
+  },
+  {
+    "sender": "bot",
+    "message": "I'm fine."
+  },
+  {
+    "sender": "user",
+    "message": "how are you"
+  },
+  {
+    "sender": "bot",
+    "message": "How are you"
+  },
+  {
+    "sender": "user",
+    "message": "no u should say fine"
+  },
+  {
+    "sender": "bot",
+    "message": "I'm sorry, I'm not a native speaker. I'm not sure what you mean by fine?"
+  },
+  {
+    "sender": "user",
+    "message": "fine means i am good"
+  },
+  {
+    "sender": "bot",
+    "message": "I'm not sure if you're being sarcastic or not, but it means I'm good."
+  },
+  {
+    "sender": "user",
+    "message": "yes ofcourse"
+  },
+  {
+    "sender": "bot",
+    "message": "Are you interested in a 5IV Adamant Huge Power Mareanie?"
+  },
+  {
+    "sender": "user",
+    "message": "yes"
+  },
+  {
+    "sender": "bot",
+    "message": "Is this a joke?"
+  },
+  {
+    "sender": "user",
+    "message": "no"
+  },
+  {
+    "sender": "bot",
+    "message": "Is this a reference to something?"
+  },
+  {
+    "sender": "user",
+    "message": "do you want to hear a story?"
+  },
+  {
+    "sender": "bot",
+    "message": "I'm not sure what you're asking for."
+  },
+  {
+    "sender": "user",
+    "message": "story telling"
+  },
+  {
+    "sender": "bot",
+    "message": "I'm not sure I understand the question."
+  },
+  {
+    "sender": "user",
+    "message": "tell a story"
+  },
+  {
+    "sender": "bot",
+    "message": "I'm a girl."
+  },
+  {
+    "sender": "user",
+    "message": "so"
+  },
+  {
+    "sender": "bot",
+    "message": "I'm not sure if you're being sarcastic, but that's exactly what it is."
+  }
+]

@@ -1,100 +1,63 @@
-# ---------------------
-# Chatbot Function
-# ---------------------
+import json
 from fastapi import FastAPI
-from pydantic import BaseModel
 from fastapi.middleware.cors import CORSMiddleware
-import sqlite3
-from transformers import BlenderbotTokenizer, BlenderbotForConditionalGeneration
+from pydantic import BaseModel
+from transformers import AutoModelForCausalLM, AutoTokenizer
+import torch
+import os
 
-# ---------------------
-# Database setup
-# ---------------------
-conn = sqlite3.connect("chat.db", check_same_thread=False)
-cur = conn.cursor()
-cur.execute("""
-CREATE TABLE IF NOT EXISTS chat (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    sender TEXT,
-    message TEXT
-)
-""")
-conn.commit()
-
-# ---------------------
-# FastAPI setup
-# ---------------------
 app = FastAPI()
+
+origins = ["http://localhost:3000"]
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # allow all origins or specify your frontend origin
+    allow_origins=origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-# ---------------------
-# Pydantic schema
-# ---------------------
-class Message(BaseModel):
+model_name = "microsoft/DialoGPT-small"
+tokenizer = AutoTokenizer.from_pretrained(model_name)
+model = AutoModelForCausalLM.from_pretrained(model_name)
+
+class ChatPayload(BaseModel):
     text: str
 
-# ---------------------
-# Load BlenderBot model
-# ---------------------
-model_name = "facebook/blenderbot-400M-distill"
-tokenizer = BlenderbotTokenizer.from_pretrained(model_name)
-model = BlenderbotForConditionalGeneration.from_pretrained(model_name)
+# -------------------
+# Persistent storage
+# -------------------
+HISTORY_FILE = "chat_history.json"
 
-# ---------------------
-# Chatbot function
-# ---------------------
-def chatbot_response(user_msg):
-    # Fetch last 5 messages from DB for context
-    cur.execute("SELECT sender, message FROM chat ORDER BY id DESC LIMIT 5")
-    recent = cur.fetchall()[::-1]  # chronological order
+def load_history():
+    if os.path.exists(HISTORY_FILE):
+        with open(HISTORY_FILE, "r", encoding="utf-8") as f:
+            return json.load(f)
+    return []
 
-    # Build context for AI
-    prompt = ""
-    for sender, message in recent:
-        prompt += f"{sender}: {message}\n"
-    prompt += f"user: {user_msg}\n"
+def save_history(history):
+    with open(HISTORY_FILE, "w", encoding="utf-8") as f:
+        json.dump(history, f, ensure_ascii=False, indent=2)
 
-    # Generate AI response
-    input_ids = tokenizer.encode(prompt, return_tensors="pt")
-    chat_history_ids = model.generate(
-        input_ids, max_length=200, pad_token_id=tokenizer.eos_token_id
-    )
-    response = tokenizer.decode(chat_history_ids[0], skip_special_tokens=True)
-    return response.strip()
+chat_history = load_history()
 
-# ---------------------
-# API Endpoints
-# ---------------------
+# -------------------
+# Routes
+# -------------------
 @app.get("/history")
-def get_history():
-    cur.execute("SELECT sender, message FROM chat ORDER BY id")
-    rows = cur.fetchall()
-    return [{"sender": r[0], "message": r[1]} for r in rows]
+async def get_history():
+    return {"history": chat_history}
 
 @app.post("/chat")
-def chat(msg: Message):
-    user_msg = msg.text
+async def chat(payload: ChatPayload):
+    user_msg = payload.text
+    chat_history.append({"sender": "user", "message": user_msg})
 
-    # Save user message
-    cur.execute("INSERT INTO chat (sender, message) VALUES (?, ?)", ("user", user_msg))
-    conn.commit()
+    input_ids = tokenizer.encode(user_msg + tokenizer.eos_token, return_tensors="pt")
+    chat_ids = model.generate(input_ids, max_length=1000, pad_token_id=tokenizer.eos_token_id)
+    bot_msg = tokenizer.decode(chat_ids[:, input_ids.shape[-1]:][0], skip_special_tokens=True)
 
-    # Get AI response
-    bot_msg = chatbot_response(user_msg)
+    chat_history.append({"sender": "bot", "message": bot_msg})
 
-    # Save AI message
-    cur.execute("INSERT INTO chat (sender, message) VALUES (?, ?)", ("bot", bot_msg))
-    conn.commit()
-
-    # Return full conversation history
-    cur.execute("SELECT sender, message FROM chat ORDER BY id")
-    rows = cur.fetchall()
-    history = [{"sender": r[0], "message": r[1]} for r in rows]
-
-    return {"reply": bot_msg, "history": history}
+    save_history(chat_history)  # save after every message
+    return {"history": chat_history}

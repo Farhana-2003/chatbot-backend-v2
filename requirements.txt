@@ -42,6 +42,7 @@ httpx==0.28.1
 huggingface-hub==0.36.0
 hyperframe==6.1.0
 idna==3.11
+inquirerpy==0.3.4
 itsdangerous==2.2.0
 Jinja2==3.1.6
 jiter==0.12.0
@@ -56,6 +57,8 @@ openai==2.9.0
 orjson==3.11.5
 packaging==25.0
 pandas==2.3.3
+pfzy==0.3.4
+prompt_toolkit==3.0.52
 proto-plus==1.26.1
 protobuf==6.33.2
 pyasn1==0.6.1
@@ -100,5 +103,6 @@ ujson==5.11.0
 urllib3==2.6.1
 uvicorn==0.38.0
 watchfiles==1.1.1
+wcwidth==0.2.14
 websockets==15.0.1
 Werkzeug==3.1.4
